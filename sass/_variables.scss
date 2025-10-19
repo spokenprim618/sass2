@@ -1,0 +1,26 @@
+        //sass variables no root but is instead indicated by a dolar sign
+        //no var needed you just put in the variable
+$primary-color: #272727;
+$accent-color:#ff652f;
+$text-color:#FFF;
+        //maps same as arrays holds info
+        // but are actually like dictionary becuase it hold key value pairs
+
+$font-weights: (
+   
+    "medium":500,
+    "bold":700,
+    "regular":400,
+);
+$mobile:800px;
+
+        // css variables
+// :root{
+//  --primary-color: #272727;
+// --accent-color:#ff652f;
+// --text-color:#FFF;
+// }
+
+// body {
+//     background: var(--primary-color);
+// }

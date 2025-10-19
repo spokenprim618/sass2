@@ -1,0 +1,8 @@
+ //functions us @ to declare them
+        //functions should be used to compute, 
+        //and work the same as js it has a name to declare the function and parameters 
+        //rn the weight-name variable is used as a parameter 
+
+        @function weight($weight-name){
+            @return map-get($font-weights, $weight-name)
+        };

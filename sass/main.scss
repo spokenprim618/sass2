@@ -1,0 +1,86 @@
+//partials are used to break up major compenents
+//when naming a patrial he files should be named with an underscore at the front
+//it tells sass not to generate a css file
+@import './resets';
+@import './variables';
+@import'./functions';
+@import './mixins';
+
+body {
+    background: $primary-color;
+    color: $text-color;   
+}
+
+        //this can be used to switch on and off dark and light themes
+
+
+       
+
+        //nesting having rn using a div class to access a P class
+        //and used to edit inside of one area
+
+.main{
+    
+        // include is how you import everything from your object
+        //with a parameter
+    
+    @include flexcenter(row);
+    width:80% - 40%;
+    margin: 0 auto;
+
+   
+        // &=parent
+        //the parent is what ever the & is inside of
+        //this is seen as interpolation so it is the same as .main__para1
+   #{&}__para1 {
+
+    //weight is the name of the function
+    //bold is the key for font-weights array
+        font-weight: weight(bold);
+
+                //this is the same as the child inside the parent hover
+        &:hover{
+            color:pink;
+        }
+    }
+    #{&}__para2 {
+        //you can extend the properties of another style
+        //and add
+        @extend .main__para1;
+        &:hover{
+            color:$accent-color
+        }
+    }
+    //includes can be used as triggers or if statements
+    //this is saying if mobile becomes true the direction 
+    //becomes column
+    @include mobile{
+        flex-direction: column;
+    }
+     
+}
+
+.light{
+    @include theme($light-theme:true);
+}
+
+
+
+
+
+        //map get is how you get the sass variables from a map
+    // p{
+    //     font-weight: map-get($font-weights, bold);
+    // }
+    // .main__para{
+    //     font-weight: map-get($font-weights, bold);
+    // }
+ 
+    
+        //sass can use calc but writing calc is not needed 
+        //only for those of the same type below will work
+    //below will not
+    //width:80% - 40px;
+    
+        //below will work
+    //width: calc(80% - 40px);

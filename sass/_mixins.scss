@@ -1,0 +1,28 @@
+@import './variables';
+
+//mixin=object can use parameters for each unique item
+//this is used for styles you dont want to repeatadly type
+
+@mixin flexcenter($direction){
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: $direction;
+}
+
+
+        //we already have a dark theme so using lighten 
+        //will make it light 
+        //while making it false reverts it to defult dark mode
+
+@mixin theme($light-theme:true) {
+    @if $light-theme{
+        background: lighten($primary-color, 100%);
+        color: darken($text-color,100%);
+    }
+ }
+@mixin mobile {
+    @media(max-width:$mobile){
+        @content;
+    }
+};
